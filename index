@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Suivi Dofus – Succès, quêtes et ressources</title>
+<style>
+:root{--bg:#eef3f7;--card:#fff;--ink:#17202b;--mut:#5b6b7b;--acc:#2a7fb8;--ok:#2e9d5b;--line:#d3dde6;--parch:#f6ecd2;--parchl:#d9c58f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151c;--card:#1b2029;--ink:#e8edf3;--mut:#93a1b1;--acc:#6cc4f0;--ok:#5fcf8a;--line:#2d3644;--parch:#2a2a26;--parchl:#6b5d37}}
+:root[data-theme="dark"]{--bg:#12151c;--card:#1b2029;--ink:#e8edf3;--mut:#93a1b1;--acc:#6cc4f0;--ok:#5fcf8a;--line:#2d3644;--parch:#2a2a26;--parchl:#6b5d37}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Trebuchet MS",Verdana,sans-serif}
+h1,h2{font-family:Georgia,"Times New Roman",serif;margin:0}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 16px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 12px}
+button:hover{border-color:var(--acc)}button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.tab{padding:5px 10px;line-height:1.2;text-align:center}.tab small{display:block;color:var(--mut);font-size:11px}
+.tab.on{background:var(--acc);border-color:var(--acc);color:#fff}.tab.on small{color:#fff}
+.btn-bad{color:#c0392b;border-color:#c0392b}
+input[type=text],input[type=number]{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px 8px;min-width:0}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--ok);flex:none}
+.head{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+.ring{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--ok) calc(var(--p)*1%),var(--line) 0);flex:none}
+.ring span{width:72px;height:72px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center;font-size:11px;color:var(--mut);line-height:1.2}
+.ring b{display:block;font-size:19px;color:var(--ink)}
+.stats{display:flex;gap:18px;flex-wrap:wrap;color:var(--mut);font-size:13px}.stats b{color:var(--ink);font-size:16px;display:block}
+.fold{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.fh{display:flex;gap:8px;align-items:center}.fh input{flex:1;font:700 17px Georgia,serif;background:transparent;border:1px dashed transparent}
+.fh input:hover{border-color:var(--line)}
+.bar{height:7px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 10px;min-width:80px}.bar i{display:block;height:100%;background:var(--ok)}
+.pts{color:var(--mut);font-size:12px;white-space:nowrap}
+.x{border:none;background:none;color:var(--mut);padding:2px 6px}
+.a{background:var(--parch);border:1px solid var(--parchl);border-radius:10px;padding:8px 12px;margin-bottom:6px}
+.a.done>.ah .an{text-decoration:line-through;opacity:.6}
+.ah{display:flex;gap:10px;align-items:center}.an{flex:1;text-align:left;border:none;background:none;padding:2px}
+.ad{margin-top:8px;padding-top:8px;border-top:1px dashed var(--parchl)}
+.s{padding:6px 0;border-bottom:1px solid var(--parchl)}.s.done .sh input[type=text]{text-decoration:line-through;opacity:.6}
+.sh{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sh input[type=text]{flex:1;min-width:140px}.cnt{display:flex;gap:4px;align-items:center}.cnt input{width:60px}.cnt button{padding:2px 8px}
+.rr{display:grid;grid-template-columns:1fr 80px auto 24px;gap:6px;align-items:center;margin:4px 0 0 28px}
+.rr input{width:100%}.need{color:var(--mut);white-space:nowrap}
+.add{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.add input[type=text]{flex:1;min-width:130px}.add input[type=number]{width:84px}
+.s .add{margin-left:28px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:600;font-size:13px}
+td input[type=number]{width:84px}.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;overflow-x:auto}
+.empty{color:var(--mut);padding:10px 0}textarea{width:100%;height:90px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;margin-top:8px}
+details{margin-top:24px}summary{cursor:pointer;color:var(--mut)}select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px}td input[type=text]{width:100%;min-width:130px}tr.lock{opacity:.5}tr.qd td input[type=text]{text-decoration:line-through;opacity:.6}
+</style></head><body><div class="wrap">
+<h1>Suivi Dofus</h1>
+<div class="tabs" id="tabs"></div><div id="main"></div>
+<details open><summary>Importer un catalogue de succès (JSON)</summary>
+<p style="color:var(--mut)">Choisissez votre fichier JSON, ou collez son contenu. Les onglets, dossiers, succès et points sont créés pour vous. Ce que vous avez déjà ajouté ou coché reste intact, et les doublons sont ignorés.</p>
+<input type="file" accept=".json,application/json,text/plain" data-a="catfile" aria-label="Fichier JSON">
+<textarea id="catt" placeholder="…ou collez ici le contenu du fichier" aria-label="Contenu JSON"></textarea>
+<button data-a="cat">Importer le texte collé</button><p id="catmsg" style="color:var(--mut)"></p></details>
+<details><summary>Sauvegarde et transfert</summary>
+<p style="color:var(--mut)">Votre progression est enregistrée dans ce navigateur. Pour la déplacer vers un autre appareil : « Exporter », copiez le texte, puis collez-le là-bas et cliquez sur « Importer ».</p>
+<button data-a="exp">Exporter</button> <button data-a="imp">Importer</button><textarea id="io" aria-label="Données"></textarea></details>
+</div>
+<script>
+const K="dofus-suivi-v2",CATS=["Général","Exploration","Donjons","Monstres","Quêtes","Métiers","Élevage","Dédale","Événement"];
+let S,arm="";const uid=()=>Math.random().toString(36).slice(2,9);
+function seed(){const c={};CATS.forEach(n=>c[n]=[]);
+ c["Quêtes"]=[{id:uid(),name:"Île d’Otomaï",ach:[{id:uid(),name:"Le trésor d’Otomaï",pts:0,done:false,steps:[{t:"Y’a qu’Otomaï qui m’aille",done:false,res:[]},{t:"La fin de l’éternité",done:false,res:[]}]}]}];
+ return{cur:"_ov",hide:false,fold:{},open:{},stock:{},cats:c}}
+try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+function fix(){if(!S||typeof S.cats!=="object"||!S.cats)S=seed();S.fold=S.fold||{};S.open=S.open||{};S.stock=S.stock||{};S.q=S.q&&Array.isArray(S.q.items)?S.q:{lvl:1,w:1000,f:"open",items:[]};S.g=S.g&&Array.isArray(S.g.items)?S.g:{cur:0,items:[gex()]};CATS.forEach(c=>{if(!Array.isArray(S.cats[c]))S.cats[c]=[]})}fix();
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pct=(a,b)=>b?Math.round(100*a/b):0,fr=n=>Number(n).toLocaleString("fr-FR"),lab=(k,t)=>arm===k?"Confirmer ?":t;
+const dn=a=>a.steps.length?a.steps.every(s=>s.done):a.done;
+const rp=s=>s.rep||1,ct=s=>s.cnt!=null?s.cnt:(s.done?rp(s):0);
+const kk=n=>n.trim().toLowerCase(),stk=n=>S.stock[kk(n)]||{have:0,price:0};
+function agg(fs){let t=0,d=0,p=0,pp=0;fs.forEach(f=>f.ach.forEach(a=>{t++;pp+=a.pts||0;if(dn(a)){d++;p+=a.pts||0}}));return{t,d,p,pp}}
+function needs(){const m={},add=(r,done)=>{const k=kk(r.n);m[k]=m[k]||{k,n:r.n,need:0,all:0};m[k].all+=r.need;if(!done)m[k].need+=r.need};
+ CATS.forEach(c=>S.cats[c].forEach(f=>f.ach.forEach(a=>a.steps.forEach(s=>s.res.forEach(r=>add(r,s.done))))));
+ S.g.items.forEach(g=>g.quests.forEach(q=>(q.res||[]).forEach(r=>add(r,qdn(q)))));
+ const rows=Object.values(m).sort((x,y)=>x.n.localeCompare(y.n,"fr")).map(r=>{const s=stk(r.n),buy=Math.max(0,r.need-s.have);return{...r,have:s.have,price:s.price,buy,cost:buy*s.price,total:r.all*s.price}});
+ const cost=rows.reduce((t,r)=>t+r.cost,0),total=rows.reduce((t,r)=>t+r.total,0);
+ return{rows,cost,total,spent:total-cost,todo:rows.filter(r=>r.buy>0).length}}
+function ring(a,b,sub){const p=pct(a,b);return`<div class="ring" style="--p:${p}"><span><div><b>${p}%</b>${sub}</div></span></div>`}
+function achH(a){const o=S.open[a.id],d=dn(a),sd=a.steps.filter(s=>s.done).length;
+ let h=`<div class="a ${d?"done":""}"><div class="ah"><input type="checkbox" data-a="tga" data-id="${a.id}" ${d?"checked":""} ${a.steps.length?"disabled":""} aria-label="Succès obtenu"><button class="an" data-a="open" data-id="${a.id}">${o?"▾":"▸"} ${esc(a.name)}</button>${a.pts?`<span class="pts">+${a.pts}</span>`:""}${a.steps.length?`<span class="pts">${sd}/${a.steps.length} quêtes</span>`:""}</div>`;
+ if(o){h+=`<div class="ad"><div class="add" style="margin-top:0"><input type="text" data-a="aname" data-id="${a.id}" value="${esc(a.name)}" aria-label="Nom du succès"><input type="number" min="0" data-a="apts" data-id="${a.id}" value="${a.pts||0}" aria-label="Points"><button class="btn-bad" data-a="dela" data-id="${a.id}">${lab("da"+a.id,"Supprimer")}</button></div>
+ ${a.steps.length?"":`<p class="pts">Sans quête liée : cochez la case à gauche pour valider. Ajoutez des quêtes pour valider ce succès automatiquement quand elles sont toutes cochées.</p>`}`+
+ a.steps.map((s,si)=>`<div class="s ${s.done?"done":""}"><div class="sh"><input type="checkbox" data-a="tgs" data-id="${a.id}" data-si="${si}" ${s.done?"checked":""} aria-label="Quête faite"><input type="text" data-a="sname" data-id="${a.id}" data-si="${si}" value="${esc(s.t)}" aria-label="Nom de la quête"><span class="cnt"><span class="pts">fois :</span><input type="number" min="1" data-a="srep" data-id="${a.id}" data-si="${si}" value="${rp(s)}" aria-label="Nombre de fois à faire">${rp(s)>1?`<button data-a="sdec" data-id="${a.id}" data-si="${si}" title="Retirer 1">−</button><span class="pts">${ct(s)}/${rp(s)}</span><button data-a="sinc" data-id="${a.id}" data-si="${si}" title="Ajouter 1">+1</button>`:""}</span><button class="x" data-a="dels" data-id="${a.id}" data-si="${si}" title="Supprimer">✕</button></div>
+ ${s.res.map((r,ri)=>`<div class="rr"><span>${esc(r.n)}</span><input type="number" min="0" data-a="shave" data-k="${esc(kk(r.n))}" value="${stk(r.n).have}" aria-label="Quantité possédée"><span class="need">/ ${fr(r.need)}</span><button class="x" data-a="delr" data-id="${a.id}" data-si="${si}" data-ri="${ri}" title="Supprimer">✕</button></div>`).join("")}
+ <div class="add"><input type="text" class="n" placeholder="Ressource à obtenir" aria-label="Ressource"><input type="number" class="q" min="1" placeholder="Qté" aria-label="Quantité"><button data-a="addr" data-id="${a.id}" data-si="${si}">Ajouter</button></div></div>`).join("")+
+ `<div class="add"><input type="text" class="n" placeholder="Nouvelle quête liée à ce succès" aria-label="Nouvelle quête"><input type="number" class="r" min="1" placeholder="Fois" aria-label="Nombre de fois à faire"><button data-a="adds" data-id="${a.id}">Ajouter</button></div></div>`}
+ return h+"</div>"}
+function folH(f){const s=agg([f]),p=pct(s.d,s.t),c=S.fold[f.id],l=f.ach.filter(a=>!(S.hide&&dn(a)));
+ return`<section class="fold"><div class="fh"><button class="x" data-a="fold" data-f="${f.id}" title="Plier / déplier">${c?"▸":"▾"}</button><input data-a="fname" data-f="${f.id}" value="${esc(f.name)}" aria-label="Nom du dossier"><span class="pts">${s.d}/${s.t} · ${p}% · ${s.p}/${s.pp} pts</span><button class="x" data-a="delf" data-f="${f.id}" title="Supprimer le dossier">${lab("df"+f.id,"✕")}</button></div><div class="bar"><i style="width:${p}%"></i></div>`+
+ (c?"":(l.map(achH).join("")||`<div class="empty">Aucun succès à afficher.</div>`)+`<div class="add"><input type="text" class="n" placeholder="Nouveau succès" aria-label="Nom"><input type="number" class="p" min="0" placeholder="Points" aria-label="Points"><button data-a="adda" data-f="${f.id}">Ajouter</button></div>`)+"</section>"}
+function render(){
+ const N=needs();
+ document.getElementById("tabs").innerHTML=`<button class="tab ${S.cur==="_ov"?"on":""}" data-a="tab" data-c="_ov">Vue globale</button>`+
+ CATS.map(c=>{const s=agg(S.cats[c]);return`<button class="tab ${S.cur===c?"on":""}" data-a="tab" data-c="${c}">${c}<small>${s.t?pct(s.d,s.t)+"%":"–"}</small></button>`}).join("")+
+ `<button class="tab ${S.cur==="_shop"?"on":""}" data-a="tab" data-c="_shop">Ressources<small>${N.todo} à acheter</small></button><button class="tab ${S.cur==="_q"?"on":""}" data-a="tab" data-c="_q">Journal quêtes<small>${S.q.items.filter(x=>x.st==="done").length}/${S.q.items.length} faites</small></button><button class="tab ${S.cur==="_g"?"on":""}" data-a="tab" data-c="_g">Guides<small>${S.g.items.length} guide${S.g.items.length>1?"s":""}</small></button>`;
+ const m=document.getElementById("main");
+ if(S.cur==="_ov"){const all=[].concat(...CATS.map(c=>S.cats[c])),T=agg(all);
+  m.innerHTML=`<div class="head">${ring(T.d,T.t,T.d+"/"+T.t+" succès")}<div class="stats"><div><b>${T.p} / ${T.pp}</b>points de succès</div><div><b>${fr(N.total)}</b>coût total (kamas)</div><div><b>${fr(N.cost)}</b>reste à dépenser</div><div><b>${N.todo}</b>ressources à acheter</div></div></div>
+  <div class="panel"><table><tr><th>Onglet</th><th>Succès</th><th>Avancement</th><th>Points</th></tr>${CATS.map(c=>{const s=agg(S.cats[c]),p=pct(s.d,s.t);return`<tr><td><button data-a="tab" data-c="${c}">${c}</button></td><td>${s.d}/${s.t}</td><td><div class="bar" style="margin:0"><i style="width:${p}%"></i></div>${p}%</td><td>${s.p}/${s.pp}</td></tr>`}).join("")}</table></div>`;return}
+ if(S.cur==="_q"){m.innerHTML=qH();return}
+ if(S.cur==="_g"){m.innerHTML=gH();return}
+ if(S.cur==="_shop"){const rows=N.rows.filter(r=>!(S.hide&&r.buy===0));
+  m.innerHTML=`<div class="head"><div class="stats"><div><b>${fr(N.total)}</b>coût total (kamas)</div><div><b>${fr(N.spent)}</b>déjà couvert</div><div><b>${fr(N.cost)}</b>reste à dépenser</div><div><b>${N.todo}</b>ressources à acheter</div></div></div>
+  <label style="display:block;margin-bottom:10px;color:var(--mut)"><input type="checkbox" data-a="hide" ${S.hide?"checked":""}> Masquer les ressources déjà complètes</label>
+  <div class="panel">${rows.length?`<table><tr><th>Ressource</th><th>Besoin total</th><th>Possédé</th><th>À acheter</th><th>Prix (kamas)</th><th>Coût total</th><th>Reste à payer</th></tr>${rows.map(r=>`<tr><td>${esc(r.n)}</td><td>${fr(r.all)}</td><td><input type="number" min="0" data-a="shave" data-k="${esc(r.k)}" value="${r.have}" aria-label="Possédé"></td><td>${fr(r.buy)}</td><td><input type="number" min="0" data-a="sprice" data-k="${esc(r.k)}" value="${r.price}" aria-label="Prix"></td><td>${fr(r.total)}</td><td>${fr(r.cost)}</td></tr>`).join("")}</table><p class="pts">Le coût total reste affiché même quand vous avez tout. « Reste à payer » correspond à ce qu’il manque encore, et les quêtes terminées ne comptent plus dans « À acheter ».</p>`:`<div class="empty">Aucune ressource. Ajoutez-en dans les quêtes d’un succès ou d’un guide : elles s’additionnent ici.</div>`}</div>`;return}
+ const fs=S.cats[S.cur],T=agg(fs);
+ m.innerHTML=`<div class="head">${ring(T.d,T.t,T.d+"/"+T.t+" succès")}<div><h2>${S.cur}</h2><div class="stats"><div><b>${T.p} / ${T.pp}</b>points de succès</div></div></div></div>
+ <label style="display:block;margin-bottom:10px;color:var(--mut)"><input type="checkbox" data-a="hide" ${S.hide?"checked":""}> Masquer les succès obtenus</label>
+ ${fs.map(folH).join("")||`<div class="empty">Aucun dossier. Créez-en un pour classer vos succès (par exemple une zone ou une extension).</div>`}
+ <div class="add"><input type="text" class="n" placeholder="Nom du nouveau dossier" aria-label="Nom du dossier"><button data-a="addf">+ Créer un dossier</button></div>`}
+const strip=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(),norm=s=>String(s).replace(/'/g,"’").trim().toLowerCase();
+function runCat(txt){const m=document.getElementById("catmsg");let j;try{j=JSON.parse(txt)}catch(e){m.textContent="JSON invalide : vérifiez que vous avez bien copié tout le fichier.";return}
+ const L=j&&(j["succès"]||j["succes"]);if(!Array.isArray(L)){m.textContent="Format non reconnu : le fichier doit contenir une liste « succès ».";return}
+ let add=0,skip=0,bad=[];
+ L.forEach(o=>{const b=strip(o.categorie||""),c=b&&CATS.find(x=>{const a=strip(x);return a.startsWith(b)||b.startsWith(a)});if(!c){bad.push(o.categorie);return}
+  (o.sous_categories||[]).forEach(sc=>{const fn=String(sc.nom||"Divers").replace(/'/g,"’");let f=S.cats[c].find(x=>norm(x.name)===norm(fn));
+   if(!f){f={id:uid(),name:fn,ach:[]};S.cats[c].push(f);S.fold[f.id]=true}
+   (sc.success||[]).forEach(s=>{const n=String(s.nom).replace(/'/g,"’"),k=norm(n),p=Math.max(0,+s.points||0);
+    const ex=f.ach.find(a=>norm(a.name)===k)||S.cats[c].flatMap(g=>g.ach).find(a=>norm(a.name)===k&&a.steps.length);
+    if(ex){if(!ex.pts)ex.pts=p;skip++;return}
+    f.ach.push({id:uid(),name:n,pts:p,done:!!s.completed,steps:[]});add++})})});
+ save();render();m.textContent=add+" succès importés"+(skip?", "+skip+" déjà présents ignorés":"")+(bad.length?". Catégories sans onglet ignorées : "+bad.join(", "):"")+". Les dossiers sont repliés : dépliez-les avec ▸."}
+function qH(){const Q=S.q,it=Q.items,L=Math.max(1,+Q.lvl||1),w=+Q.w||0,lv=x=>+x.lv||0;
+ const sc=x=>((+x.xp||0)+(+x.pts||0)*w)/Math.max(1,+x.min||1);
+ const rest=it.filter(x=>x.st!=="done"),route=rest.filter(x=>lv(x)<=L).sort((a,b)=>sc(b)-sc(a)).slice(0,10);
+ const fl=it.filter(x=>Q.f==="all"||(Q.f==="open"?x.st!=="done":x.st===Q.f)).sort((a,b)=>lv(a)-lv(b));
+ const sel=x=>`<select data-a="qf" data-fl="st" data-id="${x.id}" aria-label="Statut">${[["todo","À faire"],["doing","En cours"],["done","Fait"]].map(o=>`<option value="${o[0]}" ${x.st===o[0]?"selected":""}>${o[1]}</option>`).join("")}</select>`;
+ const inp=(x,f,t,ex)=>`<input type="${t}" ${t==="number"?'min="0"':""} data-a="qf" data-fl="${f}" data-id="${x.id}" value="${esc(x[f]==null?"":x[f])}" ${ex||""}>`;
+ const row=x=>`<tr class="${x.st==="done"?"qd":lv(x)>L?"lock":""}"><td>${inp(x,"n","text",'aria-label="Quête"')}</td><td>${inp(x,"lv","number")}</td><td>${inp(x,"xp","number")}</td><td>${inp(x,"pts","number")}</td><td>${inp(x,"min","number")}</td><td>${sel(x)}</td><td>${inp(x,"note","text",'aria-label="Note"')}</td><td><button class="x" data-a="qdel" data-id="${x.id}" title="Supprimer">✕</button></td></tr>`;
+ const rt=route.length?`<table><tr><th>#</th><th>Quête</th><th>Niv.</th><th>XP</th><th>Pts</th><th>Min</th><th>Score</th><th></th></tr>${route.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.n)}${x.note?`<div class="pts">${esc(x.note)}</div>`:""}</td><td>${lv(x)}</td><td>${fr(x.xp||0)}</td><td>${x.pts||0}</td><td>${x.min||"–"}</td><td><b>${fr(Math.round(sc(x)))}</b></td><td><button data-a="qdone" data-id="${x.id}">Faite</button></td></tr>`).join("")}</table>`:`<div class="empty">Aucune quête disponible à votre niveau. Ajoutez-en ci-dessous ou augmentez votre niveau.</div>`;
+ const fo=[["open","À faire et en cours"],["all","Toutes"],["todo","À faire"],["doing","En cours"],["done","Faites"]].map(o=>`<option value="${o[0]}" ${Q.f===o[0]?"selected":""}>${o[1]}</option>`).join("");
+ return`<div class="head"><div><h2>Journal de quêtes</h2><div class="stats"><div><b>${it.filter(x=>x.st==="done").length}/${it.length}</b>faites</div><div><b>${fr(rest.reduce((t,x)=>t+(+x.xp||0),0))}</b>XP restants</div><div><b>${rest.reduce((t,x)=>t+(+x.pts||0),0)}</b>points restants</div></div></div>
+ <div class="add" style="margin:0 0 0 auto"><label class="pts">Mon niveau <input type="number" min="1" data-a="qlvl" value="${L}" aria-label="Mon niveau"></label><label class="pts">1 point de succès vaut <input type="number" min="0" data-a="qw" value="${w}" aria-label="Valeur d’un point en XP"> XP</label></div></div>
+ <h2 style="margin:6px 0">Route conseillée</h2><p class="pts">Quêtes accessibles à votre niveau, classées par score = (XP + points × valeur) ÷ durée en minutes. Sans durée renseignée, le score compare simplement le gain.</p><div class="panel">${rt}</div>
+ <h2 style="margin:18px 0 6px">Toutes mes quêtes</h2>
+ <div class="add" style="margin:0 0 8px"><input type="text" class="n" placeholder="Nom de la quête" aria-label="Nom"><input type="number" class="lv" min="1" placeholder="Niv." aria-label="Niveau requis"><input type="number" class="xp" min="0" placeholder="XP" aria-label="XP gagnés"><input type="number" class="p" min="0" placeholder="Pts" aria-label="Points de succès"><input type="number" class="m" min="0" placeholder="Min" aria-label="Durée en minutes"><button data-a="qadd">Ajouter</button></div>
+ <label class="pts">Afficher <select data-a="qfil" aria-label="Filtre">${fo}</select></label>
+ <div class="panel" style="margin-top:8px">${fl.length?`<table><tr><th>Quête</th><th>Niv.</th><th>XP</th><th>Pts</th><th>Min</th><th>Statut</th><th>Note</th><th></th></tr>${fl.map(row).join("")}</table>`:`<div class="empty">Aucune quête.</div>`}</div>`}
+function gex(){const q=(n,note)=>({id:uid(),n,lv:0,xp:0,min:0,note,done:false,steps:[],res:[]});
+ return{id:uid(),name:"Exemple – Dofus des Glaces",lvl:200,link:"",note:"Exemple à modifier ou supprimer. Ici je note ma meilleure route : par quoi commencer, ce qu’il faut avoir avant, les pièges à éviter.",
+ quests:[q("La terre banquise","Exemple de note : où parler au PNJ, ce qu’il faut apporter…"),q("La maire de glace",""),q("Bienvenue à Frigost","")]}}
+const qdn=q=>q.steps.length?q.steps.every(s=>s.done):q.done;
+function GQ(id){for(const g of S.g.items){const q=g.quests.find(x=>x.id===id);if(q)return{g,q}}}
+function gsync(g){if(!g.link||!g.quests.length||!g.quests.every(qdn))return;const k=norm(g.link);
+ for(const c of CATS)for(const f of S.cats[c])for(const a of f.ach)if(norm(a.name)===k&&!a.steps.length&&!a.done){a.done=true;save()}}
+function gH(){const G=S.g,gs=G.items;S.g.items.forEach(gsync);
+ const tabs=`<div class="tabs">${gs.map((g,i)=>`<button class="tab ${G.cur===i?"on":""}" data-a="gtab" data-i="${i}">${esc(g.name)}</button>`).join("")}<button data-a="gadd">+ Nouveau guide</button></div>`;
+ const g=gs[G.cur];if(!g)return tabs+`<div class="empty">Aucun guide. Créez-en un avec « + Nouveau guide ».</div>`;
+ const q=g.quests,d=q.filter(qdn).length,nx=q.find(x=>!qdn(x)),ns=nx&&nx.steps.find(s=>!s.done);
+ const gi=(f,t,ph,ex)=>`<input type="${t}" ${t==="number"?'min="0"':""} data-a="gq" data-fl="${f}" data-id="@" placeholder="${ph}" aria-label="${ph}" ${ex||""}>`;
+ const card=(x,i)=>{const o=S.open[x.id],dn=qdn(x),sd=x.steps.filter(s=>s.done).length;
+  let h=`<div class="a ${dn?"done":""}"><div class="ah"><span class="pts">${i+1}.</span><input type="checkbox" data-a="gqt" data-id="${x.id}" ${dn?"checked":""} ${x.steps.length?"disabled":""} aria-label="Quête faite"><button class="an" data-a="gopen" data-id="${x.id}">${o?"▾":"▸"} ${esc(x.n)}</button>${x.lv?`<span class="pts">niv. ${x.lv}</span>`:""}${x.xp?`<span class="pts">${fr(x.xp)} XP</span>`:""}${x.steps.length?`<span class="pts">${sd}/${x.steps.length}</span>`:""}</div>`;
+  if(o){const f=(k,t,ph)=>`<input type="${t}" ${t==="number"?'min="0"':""} data-a="gq" data-fl="${k}" data-id="${x.id}" value="${esc(x[k]==null?"":x[k])}" placeholder="${ph}" aria-label="${ph}">`;
+   h+=`<div class="ad"><div class="add" style="margin-top:0">${f("n","text","Nom de la quête")}${f("lv","number","Niv. requis")}${f("xp","number","XP")}${f("min","number","Durée (min)")}</div>
+   <div class="add">${f("note","text","Note : où, comment, pièges…")}<button data-a="gup" data-id="${x.id}" title="Monter" aria-label="Monter">↑</button><button data-a="gdn" data-id="${x.id}" title="Descendre" aria-label="Descendre">↓</button><button class="btn-bad" data-a="gqdel" data-id="${x.id}">${lab("gq"+x.id,"Supprimer")}</button></div>`+
+   x.steps.map((s,si)=>`<div class="s ${s.done?"done":""}"><div class="sh"><input type="checkbox" data-a="gst" data-id="${x.id}" data-si="${si}" ${s.done?"checked":""} aria-label="Étape faite"><input type="text" data-a="gsn" data-id="${x.id}" data-si="${si}" value="${esc(s.t)}" aria-label="Étape"><button class="x" data-a="gsd" data-id="${x.id}" data-si="${si}" title="Supprimer">✕</button></div></div>`).join("")+
+   `<div class="add"><input type="text" class="n" placeholder="Nouvelle étape (ordre à suivre)" aria-label="Étape"><button data-a="gsadd" data-id="${x.id}">Ajouter</button></div>`+
+   (x.res||[]).map((r,ri)=>`<div class="rr"><span>${esc(r.n)}</span><input type="number" min="0" data-a="shave" data-k="${esc(kk(r.n))}" value="${stk(r.n).have}" aria-label="Quantité possédée"><span class="need">/ ${fr(r.need)}</span><button class="x" data-a="grd" data-id="${x.id}" data-ri="${ri}" title="Supprimer">✕</button></div>`).join("")+
+   `<div class="add"><input type="text" class="n" placeholder="Ressource à obtenir" aria-label="Ressource"><input type="number" class="q" min="1" placeholder="Qté" aria-label="Quantité"><button data-a="gradd" data-id="${x.id}">Ajouter</button></div></div>`}
+  return h+"</div>"};
+ const nxt=nx?`<div class="panel" style="margin:12px 0"><b>Prochaine étape :</b> ${esc(nx.n)}${ns?" → "+esc(ns.t):""}${nx.lv?` · niv. ${nx.lv}`:""}${nx.note?`<div class="pts">${esc(nx.note)}</div>`:""}</div>`:(q.length?`<div class="panel" style="margin:12px 0"><b>Guide terminé.</b></div>`:"");
+ return tabs+`<div class="head">${ring(d,q.length,d+"/"+q.length+" quêtes")}<div style="flex:1;min-width:220px"><input class="gname" style="font:700 20px Georgia,serif;width:100%;background:transparent;border:1px dashed var(--line);border-radius:6px;padding:4px 8px" data-a="gf" data-fl="name" value="${esc(g.name)}" aria-label="Nom du guide">
+ <div class="add"><label class="pts">Niveau conseillé <input type="number" min="0" data-a="gf" data-fl="lvl" value="${g.lvl||0}"></label><label class="pts" style="flex:1">Succès lié (nom exact, se valide à la fin) <input type="text" data-a="gf" data-fl="link" value="${esc(g.link||"")}" style="width:100%"></label><button class="btn-bad" data-a="gdel">${lab("gd","Supprimer le guide")}</button></div></div></div>
+ <textarea data-a="gf" data-fl="note" aria-label="Ma route et mes notes" placeholder="Ma meilleure route, ce qu’il faut faire avant, astuces…" style="height:80px;margin:10px 0 0">${esc(g.note||"")}</textarea>
+ ${nxt}${q.map(card).join("")||`<div class="empty">Aucune quête. Ajoutez la première ci-dessous.</div>`}
+ <div class="add"><input type="text" class="n" placeholder="Nouvelle quête (dans l’ordre du guide)" aria-label="Nom"><input type="number" class="lv" min="0" placeholder="Niv." aria-label="Niveau requis"><input type="number" class="xp" min="0" placeholder="XP" aria-label="XP"><input type="number" class="m" min="0" placeholder="Min" aria-label="Durée en minutes"><button data-a="gqadd">Ajouter</button></div>`}
+function F(id){for(const c of CATS)for(const f of S.cats[c])if(f.id===id)return{f,l:S.cats[c]}}
+function A(id){for(const c of CATS)for(const f of S.cats[c])for(const a of f.ach)if(a.id===id)return{a,f}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||b.tagName==="INPUT")return;const a=b.dataset.a,d=b.dataset,prev=arm;arm="";
+ const need=k=>{if(prev===k)return true;arm=k;render();return false},w=b.closest(".add"),v=c=>w?w.querySelector(c).value.trim():"";
+ if(a==="tab")S.cur=d.c;
+ else if(a==="addf"){const n=v(".n");if(!n)return;S.cats[S.cur].push({id:uid(),name:n,ach:[]})}
+ else if(a==="delf"){if(!need("df"+d.f))return;const o=F(d.f);o.l.splice(o.l.indexOf(o.f),1)}
+ else if(a==="fold")S.fold[d.f]=!S.fold[d.f];
+ else if(a==="adda"){const n=v(".n");if(!n)return;F(d.f).f.ach.push({id:uid(),name:n,pts:Math.max(0,+v(".p")||0),done:false,steps:[]})}
+ else if(a==="open")S.open[d.id]=!S.open[d.id];
+ else if(a==="dela"){if(!need("da"+d.id))return;const o=A(d.id);o.f.ach.splice(o.f.ach.indexOf(o.a),1)}
+ else if(a==="adds"){const n=v(".n");if(!n)return;A(d.id).a.steps.push({t:n,done:false,rep:Math.max(1,+v(".r")||1),cnt:0,res:[]})}
+ else if(a==="dels")A(d.id).a.steps.splice(+d.si,1);
+ else if(a==="sinc"||a==="sdec"){const s=A(d.id).a.steps[+d.si],r=rp(s);s.rep=r;s.cnt=Math.max(0,Math.min(r,ct(s)+(a==="sinc"?1:-1)));s.done=s.cnt>=r}
+ else if(a==="addr"){const n=v(".n");if(!n)return;A(d.id).a.steps[+d.si].res.push({n,need:Math.max(1,+v(".q")||1)})}
+ else if(a==="delr")A(d.id).a.steps[+d.si].res.splice(+d.ri,1);
+ else if(a==="gtab")S.g.cur=+d.i;
+ else if(a==="gadd"){S.g.items.push({id:uid(),name:"Nouveau guide",lvl:0,link:"",note:"",quests:[]});S.g.cur=S.g.items.length-1}
+ else if(a==="gdel"){if(!need("gd"))return;S.g.items.splice(S.g.cur,1);S.g.cur=0}
+ else if(a==="gopen")S.open[d.id]=!S.open[d.id];
+ else if(a==="gqadd"){const g=S.g.items[S.g.cur],n=v(".n");if(!g||!n)return;g.quests.push({id:uid(),n,lv:Math.max(0,+v(".lv")||0),xp:Math.max(0,+v(".xp")||0),min:Math.max(0,+v(".m")||0),note:"",done:false,steps:[],res:[]})}
+ else if(a==="gqdel"){if(!need("gq"+d.id))return;const o=GQ(d.id);if(o)o.g.quests.splice(o.g.quests.indexOf(o.q),1)}
+ else if(a==="gup"||a==="gdn"){const o=GQ(d.id);if(!o)return;const L=o.g.quests,i=L.indexOf(o.q),j=a==="gup"?i-1:i+1;if(j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]]}
+ else if(a==="gsadd"){const n=v(".n"),o=GQ(d.id);if(!n||!o)return;o.q.steps.push({t:n,done:false})}
+ else if(a==="gsd"){const o=GQ(d.id);if(o)o.q.steps.splice(+d.si,1)}
+ else if(a==="gradd"){const n=v(".n"),o=GQ(d.id);if(!n||!o)return;o.q.res=o.q.res||[];o.q.res.push({n,need:Math.max(1,+v(".q")||1)})}
+ else if(a==="grd"){const o=GQ(d.id);if(o)o.q.res.splice(+d.ri,1)}
+ else if(a==="qadd"){const n=v(".n");if(!n)return;S.q.items.push({id:uid(),n,lv:Math.max(1,+v(".lv")||1),xp:Math.max(0,+v(".xp")||0),pts:Math.max(0,+v(".p")||0),min:Math.max(0,+v(".m")||0),st:"todo",note:""})}
+ else if(a==="qdel")S.q.items=S.q.items.filter(i=>i.id!==d.id);
+ else if(a==="qdone"){const x=S.q.items.find(i=>i.id===d.id);if(x)x.st="done"}
+ else if(a==="cat"){runCat(document.getElementById("catt").value);return}
+ else if(a==="exp"){document.getElementById("io").value=JSON.stringify(S);return}
+ else if(a==="imp"){try{const x=JSON.parse(document.getElementById("io").value);if(!x||typeof x.cats!=="object")throw 0;S=x;fix();S.cur="_ov"}catch(err){document.getElementById("io").value="Données invalides : collez le texte exporté.";return}}
+ else return;
+ save();render()});
+document.addEventListener("change",e=>{const t=e.target,a=t.dataset.a,d=t.dataset;if(!a)return;
+ if(a==="fname")F(d.f).f.name=t.value||"Sans titre";
+ else if(a==="aname")A(d.id).a.name=t.value||"Sans titre";else if(a==="apts")A(d.id).a.pts=Math.max(0,+t.value||0);
+ else if(a==="tga")A(d.id).a.done=t.checked;else if(a==="tgs"){const s=A(d.id).a.steps[+d.si];s.rep=rp(s);s.done=t.checked;s.cnt=t.checked?s.rep:0}
+ else if(a==="srep"){const s=A(d.id).a.steps[+d.si],c=ct(s);s.rep=Math.max(1,+t.value||1);s.cnt=Math.min(c,s.rep);s.done=s.cnt>=s.rep}
+ else if(a==="sname")A(d.id).a.steps[+d.si].t=t.value||"Sans titre";
+ else if(a==="shave"||a==="sprice"){const s=S.stock[d.k]=S.stock[d.k]||{have:0,price:0};s[a==="shave"?"have":"price"]=Math.max(0,+t.value||0)}
+ else if(a==="hide")S.hide=t.checked;
+ else if(a==="gf"){const g=S.g.items[S.g.cur];if(!g)return;g[d.fl]=d.fl==="lvl"?Math.max(0,+t.value||0):t.value}
+ else if(a==="gq"){const o=GQ(d.id);if(!o)return;const k=d.fl;o.q[k]=(k==="n"||k==="note")?t.value:Math.max(0,+t.value||0)}
+ else if(a==="gqt"){const o=GQ(d.id);if(o)o.q.done=t.checked}
+ else if(a==="gst"){const o=GQ(d.id);if(o)o.q.steps[+d.si].done=t.checked}
+ else if(a==="gsn"){const o=GQ(d.id);if(o)o.q.steps[+d.si].t=t.value}
+ else if(a==="qf"){const x=S.q.items.find(i=>i.id===d.id);if(!x)return;const k=d.fl;x[k]=(k==="n"||k==="note"||k==="st")?t.value:Math.max(0,+t.value||0)}
+ else if(a==="qlvl")S.q.lvl=Math.max(1,+t.value||1);
+ else if(a==="qw")S.q.w=Math.max(0,+t.value||0);
+ else if(a==="qfil")S.q.f=t.value;
+ else if(a==="catfile"){const f=t.files&&t.files[0];if(!f)return;const r=new FileReader();r.onload=()=>runCat(String(r.result));r.readAsText(f);return}
+ else return;
+ save();render()});
+render();
+</script></body></html>
